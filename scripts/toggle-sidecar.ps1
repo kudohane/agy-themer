@@ -20,7 +20,8 @@ function Update-Config([bool]$state) {
         try {
             $cfg = Get-Content $configPath -Raw -Encoding UTF8 | ConvertFrom-Json
             $cfg.sidecarEnabled = $state
-            $cfg | ConvertTo-Json -Depth 5 | Set-Content -Path $configPath -Encoding UTF8
+            $json = $cfg | ConvertTo-Json -Depth 5
+            [System.IO.File]::WriteAllText($configPath, $json + "`n", [System.Text.UTF8Encoding]::new($false))
         } catch { }
     }
 }
